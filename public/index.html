@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffedbc">
+  <title>Lì xì đầu xuân</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='12' fill='%23b61720'/%3E%3Cpath d='M24 24v-11m0 11 10-3m-10 3 6 9m-6-9-6 9m6-9-10-3' stroke='%23ffd457' stroke-linecap='round' stroke-width='12'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <main>
+    <div id="garden"></div>
+    <header>
+      <svg class="lanterns" viewBox="0 0 400 102" aria-hidden="true">
+        <defs>
+          <radialGradient id="silk">
+            <stop stop-color="#ff782a"/><stop offset=".68" stop-color="#e72c1c"/><stop offset="1" stop-color="#aa1020"/>
+          </radialGradient>
+          <g id="lantern">
+            <path d="M0 -18V10M0 58V75" stroke="#b6371b" stroke-width="1.5"/>
+            <path d="M-2 72H2L4 93Q0 96-4 93Z" fill="#df2f19"/>
+            <circle cy="72" r="3.5" fill="#efad20" stroke="#ab4618"/>
+            <rect x="-10" y="6" width="20" height="57" rx="4" fill="#ae4115" stroke="#f8c44a" stroke-width="2"/>
+            <ellipse cy="34" rx="21" ry="24" fill="url(#silk)" stroke="#a91816"/>
+            <g fill="none" stroke="#ffca55" stroke-width="1">
+              <ellipse cy="34" rx="14" ry="24"/>
+              <ellipse cy="34" rx="5" ry="24"/>
+              <path d="M-16 18Q0 13 16 18M-16 50Q0 55 16 50"/>
+            </g>
+            <path d="M0 22Q1 33 10 34Q1 35 0 46Q-1 35-10 34Q-1 33 0 22" fill="#ffef96"/>
+          </g>
+        </defs>
+        <use href="#lantern" x="30"/><use href="#lantern" x="370"/>
+      </svg>
+      <h1>Lì xì đầu xuân</h1>
+    </header>
+    <div class="wheel-box">
+      <svg id="wheel" viewBox="-202 -202 404 404" role="img" aria-label="Vòng quay gồm 10 ô"></svg>
+      <svg class="pin" viewBox="0 0 44 58" aria-hidden="true">
+        <path d="M22 56 C18 46 2 31 2 21 A20 20 0 1 1 42 21 Q42 31 22 56Z" fill="#ffcf4d" stroke="#912019" stroke-width="2"/>
+        <circle cx="22" cy="21" r="14" fill="#a7171a" stroke="#fff5ab" stroke-width="2"/>
+        <path d="M22 11 Q23 20 31 21 Q23 22 22 31 Q21 22 13 21 Q21 20 22 11" fill="#fff0a8"/>
+      </svg>
+      <div id="fortune-stage" hidden>
+        <svg id="jar" viewBox="0 0 360 360" role="img" aria-label="Ống xăm sơn son với những thẻ tre đầu đỏ"></svg>
+        <button id="manual" hidden><span>Chạm vào lọ để xóc</span></button>
+      </div>
+    </div>
+    <button class="primary" id="spin" aria-live="polite" disabled>Đang tải…</button>
+    <p role="status" id="status"></p>
+    <button class="goat" id="mode" aria-label="Chuyển sang Gieo quẻ đầu xuân" title="Gieo quẻ đầu xuân">
+    <svg viewBox="0 0 768 512" aria-hidden="true">
+      <defs>
+        <image id="dinh-mui" href="/dinh-mui.png" width="768" height="512"/>
+        <!-- Dùng chung tọa độ của ảnh gốc cho phần đứng yên và hai dây dưới chuông. -->
+        <path id="tua-trai" d="M218 217H243L247 232L258 311L185 316V225Z"/>
+        <path id="tua-phai" d="M524 190H547L585 198V289H531L515 273L522 207Z"/>
+        <clipPath id="day-trai"><use href="#tua-trai"/></clipPath>
+        <clipPath id="day-phai"><use href="#tua-phai"/></clipPath>
+        <mask id="than-de" maskUnits="userSpaceOnUse" x="0" y="0" width="768" height="512">
+          <rect width="768" height="512" fill="white"/>
+          <use href="#tua-trai" fill="black"/>
+          <use href="#tua-phai" fill="black"/>
+          <path fill="white" d="M210 216h35v4h-35zM523 189h32v4h-32z"/>
+        </mask>
+      </defs>
+      <use href="#dinh-mui" mask="url(#than-de)"/>
+      <g class="tassel left"><use href="#dinh-mui" clip-path="url(#day-trai)"/></g>
+      <g class="tassel right"><use href="#dinh-mui" clip-path="url(#day-phai)"/></g>
+    </svg>
+    </button>
+  </main>
+  <dialog id="result" aria-labelledby="prize">
+    <svg class="envelope" viewBox="0 0 116 92" aria-hidden="true">
+      <g transform="rotate(-8 58 46)">
+        <rect x="30" y="6" width="56" height="80" rx="6" fill="#bd1721" stroke="#ed9c1b" stroke-width="2"/>
+        <rect x="35" y="11" width="46" height="70" rx="3" fill="none" stroke="#ffcb59"/>
+        <path d="M30 18Q58 60 86 18V12Q86 6 80 6H36Q30 6 30 12Z" fill="#f04426" stroke="#ffcd54" stroke-width="2"/>
+        <circle cx="58" cy="42" r="15" fill="#ffdc73" stroke="#e7a01f" stroke-width="3"/>
+        <use href="#mai" transform="translate(58 42) scale(.85)"/>
+      </g>
+      <path fill="#e89910" d="M13 24Q14 35 22 36Q14 37 13 48Q12 37 4 36Q12 35 13 24M101 39Q102 53 112 54Q102 55 101 69Q100 55 90 54Q100 53 101 39"/>
+      <circle cx="95" cy="22" r="3" fill="#e75520"/><circle cx="22" cy="67" r="3" fill="#e75520"/>
+    </svg>
+    <p id="wish"></p>
+    <h2 id="prize"></h2>
+    <form method="dialog"><button class="primary">Đóng</button></form>
+  </dialog>
+  <dialog id="fortune-result" aria-labelledby="story" aria-describedby="verse">
+    <div class="seal">Quẻ số <strong id="number"></strong></div>
+    <h2 id="story"></h2>
+    <p id="rank"></p>
+    <svg viewBox="0 0 200 24" aria-hidden="true" class="divider">
+      <path d="M0 12H82M118 12H200" stroke="#d59336"/>
+      <use href="#mai" transform="translate(100 12) scale(.8)"/>
+    </svg>
+    <p id="verse"></p>
+    <form method="dialog"><button class="primary">Đóng</button></form>
+  </dialog>
+</body>
+</html>

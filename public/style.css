@@ -1,0 +1,234 @@
+* { box-sizing: border-box; }
+:root { --display: Cambria, 'Times New Roman', serif; }
+body {
+  margin: 0;
+  min-height: 100svh;
+  color: #802117;
+  font: 16px/1.4 system-ui, sans-serif;
+  background-color: #82131f;
+  background-image: repeating-radial-gradient(circle at 50% 100%, transparent 0 7px, #fcbf461a 8px 9px, transparent 10px 14px);
+  background-size: 70px 35px;
+  display: grid;
+  place-items: center;
+}
+main {
+  --size: min(100vw, 480px);
+  --branch-lift: calc(var(--size) * .024);
+  --height: calc(100svh - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+  width: var(--size);
+  max-width: 100%;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  text-align: center;
+  --top-gap: 8px;
+  --bottom-gap: 10px;
+  padding: max(var(--top-gap), env(safe-area-inset-top)) 0 max(var(--bottom-gap), env(safe-area-inset-bottom));
+  background: radial-gradient(ellipse at 50% 43%, #fffbe5 15%, #fff1c9 62%, #ffdb95);
+  box-shadow: 0 0 0 4px #efbd5d, 0 0 0 11px #921924, 0 0 0 12px #edb858;
+}
+main::after {
+  content: "";
+  position:absolute;
+  inset: auto 0 0;
+  height: 24%;
+  background: repeating-radial-gradient(circle at 50% 100%, transparent 0 5px, #da8028 6px 7px, transparent 8px 11px) center bottom/66px 33px;
+  mask-image: linear-gradient(transparent 10%, #0004);
+  z-index: -1;
+}
+header {
+  width: 100%;
+  position: relative;
+  margin: 0 0 6%;
+  font: bold calc(var(--size) * .081)/1.15 var(--display);
+  letter-spacing: -.035em;
+  white-space: nowrap;
+}
+.title-measure { position: absolute; visibility: hidden; width: max-content; }
+.lanterns {
+  position: absolute;
+  overflow: visible;
+  top: calc(-15% - var(--branch-lift));
+  pointer-events: none;
+}
+p,h1,h2 { margin: 0; }
+h1,h2 { font-family: var(--display); color: #b61720; line-height: 1.15; }
+h1 {
+  font-size: var(--title-size, 1em);
+  line-height: calc(var(--size) * .13455);
+  text-shadow: 0 2px #ffc966;
+}
+/* Nâng mai và đèn cùng nhau, giữ nguyên vị trí tiêu đề và vùng chơi. */
+#garden { width: 100%; margin: calc(-1 * var(--branch-lift)) 0 var(--branch-lift); }
+.peach { position: absolute; pointer-events: none; }
+svg { display: block; width: 100%; }
+button { color: inherit; cursor: pointer; font: inherit; padding: 0; background: none; border: 0; touch-action: manipulation; }
+button:focus-visible { outline: 3px solid #175c66; outline-offset: 4px; }
+.bird {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  transform-origin: top left;
+  border-radius: 24%;
+}
+.bird svg { overflow: hidden; pointer-events: none; }
+.bird:focus-visible { outline-offset: -3px; }
+.bird.mirrored svg { transform: scaleX(-1); }
+.wing {
+  transform-origin: 68px 38px;
+  --lift: 66deg;
+}
+.far { --lift: 131deg; }
+.flying .wing { animation: flutter .17s infinite; }
+.flying .feet { opacity: 0; }
+.bird:hover:not(:disabled) { filter: brightness(1.12); }
+@keyframes flutter { 50% { transform: rotate(var(--lift)) scale(1.2); } }
+.wheel-box {
+  position: relative;
+  width: min(88%, max(250px, var(--height) * .4));
+  margin: 1% 0 22px;
+  filter: drop-shadow(0 6px 0 #ae3b1d) drop-shadow(0 10px 10px #9f2b1930);
+}
+.pin { position: absolute; width: 11%; left: 44.5%; top: -6.2%; filter: drop-shadow(0 3px 1px #56000355); }
+.primary {
+  min-width: 60%;
+  min-height: 54px;
+  font-weight: 750;
+  font-size: 21px;
+  padding: 8px 26px;
+  border: 2px solid #ffda70;
+  border-radius: 100px;
+  color: #fff7d7;
+  background: linear-gradient(#dc2b22, #a00b1a);
+  box-shadow: 0 0 0 1px #b43716, 0 4px #840916, 0 7px 12px #a1261633;
+}
+#spin { width: 60%; padding-inline: 12px; }
+#spin::before,#spin::after { content: ' ✦ '; color: #ffd876; font-size: 15px; vertical-align: 2px; }
+.primary:enabled:hover { filter: brightness(1.1); }
+.primary:enabled:active { transform: translateY(2px); }
+.primary:disabled { cursor: wait; filter: saturate(.68); }
+.goat {
+  width: min(79%, var(--height) * .36);
+  margin-top: 16px;
+  border-radius: 35%;
+  filter: drop-shadow(0 5px 3px #b7582129);
+}
+.goat:active { transform: scale(.98); }
+.goat svg { pointer-events: none; }
+.tassel.left { transform-origin: 230px 217px; }
+.tassel.right { transform-origin: 535px 190px; }
+#status:not(:empty) { margin: 16px 12px 0; font-size: 14px; }
+dialog {
+  color: #812821;
+  text-align: center;
+  border: 3px solid #f4b340;
+  border-radius: 22px;
+  background: #fff6dc;
+  padding: 24px 18px;
+  width: min(92vw, 380px);
+}
+dialog::backdrop { background: #36020bb5; }
+dialog p { font-size: 15px; margin: 8px 0; }
+h2 { font-size: 29px; }
+.envelope { width: 110px; margin: 0 auto 12px; }
+@media (prefers-reduced-motion: no-preference) {
+  .tassel { animation: sway 1.85s ease-in-out infinite alternate; }
+  .tassel.right { animation-duration: 1.65s; animation-delay: -.95s; }
+  @keyframes sway {
+    from { transform: rotate(-13deg); }
+    to { transform: rotate(13deg); }
+  }
+  #result[open] .envelope { animation: reveal .45s ease-out; }
+  @keyframes reveal {
+    from { opacity: 0; transform: translateY(16px) rotate(-12deg); }
+    65% { transform: translateY(-3px) rotate(4deg); }
+  }
+}
+#prize { font-size: 38px; margin-bottom: 24px; }
+
+/* Giữ kích thước vùng vòng quay và vùng bay của chim khi đổi chế độ. */
+.fortune-mode .wheel-box { filter: none; }
+.fortune-mode #wheel, .fortune-mode .pin { visibility: hidden; }
+#fortune-stage, #manual { position: absolute; inset: 0; }
+#jar { filter: drop-shadow(0 5px 4px #92251026); }
+#vessel { transform-origin: 180px 266px; }
+#manual { width: 100%; height: 100%; }
+#manual span {
+  position: absolute;
+  left: 50%;
+  bottom: -2%;
+  transform: translateX(-50%);
+  width: max-content;
+  padding: 5px 14px;
+  font-size: 14px;
+  font-weight: 650;
+  color: #7a1c17;
+  background: #fff4cf;
+  border: 1px solid #d39526;
+  border-radius: 16px;
+  box-shadow: 0 2px 6px #6d27182b;
+}
+.fortune-mode #spin:disabled { padding-inline: 3px; font-size: clamp(15px, calc(var(--size) * .045), 19px); }
+.fortune-mode #spin:disabled::before, .fortune-mode #spin:disabled::after { content: none; }
+#fortune-result {
+  width: min(94vw, 400px);
+  padding: 26px 12px;
+  outline: 1px solid #e8b355;
+  outline-offset: -9px;
+  background: radial-gradient(ellipse at top, #ffe4a7, #fff8e6 54%, #ffedc4);
+}
+.seal {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 3px 18px;
+  color: #fff5bf;
+  background: #a8181c;
+  border: 3px double #ffd167;
+  border-radius: 6px 18px;
+}
+.seal strong { font: bold 26px var(--display); }
+#story { font-size: clamp(24px, 7vw, 31px); text-wrap: balance; margin: 17px 6px 0; }
+#rank { font-weight: 650; margin-bottom: 0; }
+.divider { width: 60%; margin: 10px auto; }
+#verse {
+  font: clamp(15px, 4.35vw, 18px)/1.85 var(--display);
+  white-space: pre-line;
+  text-wrap: balance;
+  margin: 0 0 24px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .shaking #vessel { animation: shake .3s ease-in-out 10; }
+  .shaking .stick { animation: rattle .21s ease-in-out infinite; }
+  @keyframes shake {
+    0%, 100% { transform: translate(0, 0) rotate(0); }
+    25% { transform: translate(-6px, -5px) rotate(calc(-1 * var(--swing))); }
+    75% { transform: translate(6px, -4px) rotate(var(--swing)); }
+  }
+  @keyframes rattle { 50% { transform: translateY(-11px); } }
+}
+@media (prefers-reduced-motion: reduce) {
+  .shaking #vessel { filter: brightness(1.1); }
+}
+@media (min-width: 481px) {
+  main { --size: clamp(320px, 45svh, 480px); }
+}
+@media (max-height: 760px), (max-width: 480px) and (min-aspect-ratio: 47/100) {
+  main { --top-gap: 4px; --bottom-gap: 5px; }
+  .wheel-box { width: min(88%, max(216px, var(--height) * .38)); margin-bottom: 16px; }
+  .goat { width: clamp(155px, var(--height) * .31, 75%); margin-top: 12px; }
+}
+@media (max-height: 600px) {
+  header { margin-bottom: 5%; }
+  #spin { min-height: 48px; font-size: 19px; }
+  .goat { margin-top: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .flying .wing { animation: none; }
+}

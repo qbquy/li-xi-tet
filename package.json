@@ -1,0 +1,12 @@
+{
+  "name": "li-xi-tet",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "dev": "node --watch server/index.js",
+    "start": "node server/index.js",
+    "test": "node --test",
+    "android": "powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File android/build.ps1"
+  }
+}

@@ -1,0 +1,26 @@
+node_modules/
+.agents/
+.codex/
+.aws/
+.env
+.env.*
+*.log
+.DS_Store
+Thumbs.db
+dist/
+*.keystore
+*.p12
+*.jks
+*.apk
+*.idsig
+*.dpapi
+*.dpapi.pending
+
+# Tài liệu nội bộ, ảnh tham chiếu và ảnh chụp trên máy
+/AGENTS.md
+/DESIGN.md
+/docs/*.md
+/docs/aThong.txt
+/docs/*.jpg
+/docs/*.jpeg
+/docs/*.png
